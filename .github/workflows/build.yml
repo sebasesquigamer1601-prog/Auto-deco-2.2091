@@ -20,7 +20,7 @@ jobs:
 
       - name: Extract source ZIP
         run: |
-          unzip -q auto-deco-2.2091-source.zip
+          unzip -q auto-deco-2.2091-source(1).zip
 
       - name: Build mod
         uses: geode-sdk/build-geode-mod@main
