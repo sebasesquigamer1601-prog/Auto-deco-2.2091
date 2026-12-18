@@ -1,31 +1,13 @@
-# Auto Deco
+# AI Decorator
 
-Decorate your layout in one click.
+Decorate a structure using what 139 real levels do, and add trigger effects. Works offline.
 
-Open the **Auto Deco** window in the level editor (floating **Deco** button, the editor
-pause menu, or `Ctrl+Shift+D` / `Cmd+Shift+D`), pick a preset and press **Decorate**.
+## How to use
+1. Build your structure in the editor and **select it**.
+2. Press the round <cy>AI</c> button next to the playtest buttons.
+3. Either type a description (e.g. "dark red glow with chains", "icy 3d", "like Acheron") and press **Go** - this mixes the decorations of all levels, weighted by your words -
+   or browse a deco type (Glow, Modern, Nine Circles, Classic, Hell, 3D...) or a single level and press **Use**. **?** picks a random style.
+4. Compare **Before / After**, then press **Apply**.
 
-## Presets
-- **Slaughterhouse** - blood-red & black, thorns, chains, skulls, big gears
-- **Acheron** - charcoal grey + red, thorns, rods, pulses, slow gears
-- **Bloodbath** - classic red / black / grey
-- **Nine Circles** - molten orange glow orbs and neon outlines
-- **Sonic Wave** - electric cyan neon
-- **Toxic Factory** - industrial green gears and spike rods
-- **Frostbite** - icy blue icicles and clouds
-- **Neon Grid** - magenta + cyan synthwave
-- **Minimal Clean** - outlines and glow only
-- **Chaos** - random palette and mix every time
-
-Presets are *inspired by* the general look of those levels - they are not copies.
-
-## What it does
-- Outlines and edge glow on every exposed block face
-- Thorns / spikes / rods growing from tops, chains and icicles hanging from undersides
-- Optional wall decor, ground-line decor, props (gears, skulls, orbs)
-- Background shapes scattered around the layout
-- Color triggers that apply the preset palette (BG, ground, line, blocks + 6 deco channels)
-- Density, seed, per-feature toggles, "selected blocks only"
-- **Undo Last** / **Remove All** and automatic replace-on-redecorate (this editor session)
-
-Decoration is made of non-solid, non-hazard objects only, so it never changes gameplay.
+Decoration is placed around hitboxes: blocks, thin platforms, slopes, spikes, ground spikes and saws each get what real levels put on them.
+The **Triggers** tab adds Pulse, Fade, Move, Spin, Pop, Shake and Hide triggers for the selection.
