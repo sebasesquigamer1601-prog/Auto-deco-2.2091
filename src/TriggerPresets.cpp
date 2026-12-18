@@ -5,6 +5,7 @@
 #include <Geode/binding/LevelEditorLayer.hpp>
 #include <Geode/binding/EditorUI.hpp>
 #include <Geode/binding/UndoObject.hpp>
+#include <unordered_set>
 
 using namespace geode::prelude;
 using decorator::fmtNum;
@@ -23,7 +24,7 @@ Result<int> triggers::add(size_t preset, CCArray* selection, int group) {
 
     // Put the selection in its own group (once per popup).
     if (group <= 0) {
-        gd::unordered_set<int> exclude;
+        std::unordered_set<int> exclude;
         group = editor->getNextFreeGroupID(exclude);
         for (auto obj : CCArrayExt<GameObject*>(selection)) {
             if (obj->addToGroup(group) == 1) editor->addToGroup(obj, group, false);
@@ -61,7 +62,7 @@ Result<int> triggers::add(size_t preset, CCArray* selection, int group) {
             s = trig(1049, x, y, g + ",56,0"); break;
     }
 
-    auto created = editor->createObjectsFromString(gd::string(s), true, true);
+    auto created = editor->createObjectsFromString(s, true, true);
     if (!created || created->count() == 0) return Err("Couldn't place the trigger.");
     editor->addToUndoList(UndoObject::createWithArray(created, UndoCommand::Paste), false);
     return Ok(group);

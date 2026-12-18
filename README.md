@@ -1,6 +1,6 @@
 # AI Decorator
 
-A [Geode](https://geode-sdk.org) mod for Geometry Dash 2.2081. Build a structure in the editor, select it, press the **AI** button, describe how you want it to look, and Google Gemini (free tier) generates decoration objects around it.
+A [Geode](https://geode-sdk.org) mod for Geometry Dash 2.2091 on Android. Build a structure in the editor, select it, press the **AI** button, and choose a decoration style.
 
 ## How it works
 
@@ -21,7 +21,7 @@ A [Geode](https://geode-sdk.org) mod for Geometry Dash 2.2081. Build a structure
 
 ## Building
 
-Pushing to GitHub builds the mod for Windows, macOS, iOS and Android via the workflow in `.github/workflows/build.yml`. Download the `.geode` file from the run's **Build Output** artifact and drop it into your Geode mods folder.
+Pushing to GitHub builds Android 32-bit and 64-bit packages via `.github/workflows/build.yml`. Download the `.geode` file from the workflow run's **Build Output** artifact and place it in your Geode mods folder.
 
 To build locally, install the [Geode CLI and SDK](https://docs.geode-sdk.org/getting-started/), then:
 

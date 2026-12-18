@@ -258,7 +258,6 @@ bool DecoratorPopup::init(std::vector<SelectedObject> selection, CCArray* nodes)
     m_mainLayer->addChild(m_inputBg, 2);
     m_input = TextInput::create(inW - 16, "Describe it: dark red glow with chains, icy 3d, like Acheron...", "chatFont.fnt");
     m_input->hideBG();
-    m_input->setTextAlign(TextInputAlign::Left);
     m_input->setCommonFilter(CommonFilter::Any);
     m_input->setMaxCharCount(200);
     m_input->setPosition({PX + inW / 2, inY});
@@ -735,7 +734,7 @@ void DecoratorPopup::onApply(CCObject*) {
     auto editor = LevelEditorLayer::get();
     if (!editor || !editor->m_editorUI) return;
 
-    auto created = editor->createObjectsFromString(gd::string(decorator::toObjectString(m_result)), true, true);
+    auto created = editor->createObjectsFromString(decorator::toObjectString(m_result), true, true);
     if (!created || created->count() == 0) {
         setStatus("The objects couldn't be placed.", true);
         return;
@@ -758,7 +757,7 @@ void DecoratorPopup::onApply(CCObject*) {
                 static_cast<int>(p.color.r), static_cast<int>(p.color.g), static_cast<int>(p.color.b));
         }
         if (!trig.empty()) {
-            if (auto pulses = editor->createObjectsFromString(gd::string(trig), true, true)) {
+            if (auto pulses = editor->createObjectsFromString(trig, true, true)) {
                 created->addObjectsFromArray(pulses);
             }
         }
@@ -774,7 +773,7 @@ void DecoratorPopup::onApply(CCObject*) {
                 c.channel, static_cast<int>(col.r), static_cast<int>(col.g), static_cast<int>(col.b), decorator::fmtNum(c.duration));
         };
         auto trig = colorTrig((minX + maxX) / 2, c.to) + colorTrig(maxX + 30.f, c.back);
-        if (auto shifts = editor->createObjectsFromString(gd::string(trig), true, true)) created->addObjectsFromArray(shifts);
+        if (auto shifts = editor->createObjectsFromString(trig, true, true)) created->addObjectsFromArray(shifts);
     }
 
     // One undo step for the whole decoration, then select it so it's easy to tweak or delete.
